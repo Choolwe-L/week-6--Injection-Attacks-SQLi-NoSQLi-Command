@@ -31,7 +31,7 @@ payloads/
 docs/
   findings_report.md  full penetration-test report (findings + remediation)
   burp_suite_guide.md how to reproduce each finding in Burp Repeater/Intruder
-evidence/             JSON evidence written by the scripts (git-ignored)
+evidence/             JSON evidence written by the scripts (committed as proof)
 requirements.txt
 ```
 
