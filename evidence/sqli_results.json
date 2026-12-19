@@ -1,0 +1,314 @@
+{
+  "generated": "2026-12-19T21:14:53.640471+00:00",
+  "results": [
+    {
+      "test": "login_bypass",
+      "version": "v1",
+      "payload": "admin'--",
+      "status": 200,
+      "bypassed": true,
+      "response": {
+        "message": "login successful",
+        "token": "fake-jwt-for-admin",
+        "user": {
+          "id": 1,
+          "role": "admin",
+          "username": "admin"
+        }
+      }
+    },
+    {
+      "test": "login_bypass",
+      "version": "v2",
+      "payload": "admin'--",
+      "status": 400,
+      "bypassed": false,
+      "response": {
+        "error": "invalid input"
+      }
+    },
+    {
+      "test": "login_bypass",
+      "version": "v1",
+      "payload": "' OR '1'='1",
+      "status": 401,
+      "bypassed": false,
+      "response": {
+        "message": "invalid credentials"
+      }
+    },
+    {
+      "test": "login_bypass",
+      "version": "v2",
+      "payload": "' OR '1'='1",
+      "status": 400,
+      "bypassed": false,
+      "response": {
+        "error": "invalid input"
+      }
+    },
+    {
+      "test": "login_bypass",
+      "version": "v1",
+      "payload": "' OR 1=1--",
+      "status": 200,
+      "bypassed": true,
+      "response": {
+        "message": "login successful",
+        "token": "fake-jwt-for-admin",
+        "user": {
+          "id": 1,
+          "role": "admin",
+          "username": "admin"
+        }
+      }
+    },
+    {
+      "test": "login_bypass",
+      "version": "v2",
+      "payload": "' OR 1=1--",
+      "status": 400,
+      "bypassed": false,
+      "response": {
+        "error": "invalid input"
+      }
+    },
+    {
+      "test": "login_bypass",
+      "version": "v1",
+      "payload": "x' OR 'a'='a",
+      "status": 401,
+      "bypassed": false,
+      "response": {
+        "message": "invalid credentials"
+      }
+    },
+    {
+      "test": "login_bypass",
+      "version": "v2",
+      "payload": "x' OR 'a'='a",
+      "status": 400,
+      "bypassed": false,
+      "response": {
+        "error": "invalid input"
+      }
+    },
+    {
+      "test": "workout_search",
+      "version": "v1",
+      "payload": "running",
+      "status": 200,
+      "sql_error_leaked": false,
+      "response": {
+        "results": [
+          {
+            "activity": "running",
+            "calories": 320,
+            "duration_min": 30,
+            "id": 1
+          },
+          {
+            "activity": "running",
+            "calories": 270,
+            "duration_min": 25,
+            "id": 4
+          }
+        ]
+      }
+    },
+    {
+      "test": "workout_search",
+      "version": "v2",
+      "payload": "running",
+      "status": 200,
+      "sql_error_leaked": false,
+      "response": {
+        "results": [
+          {
+            "activity": "running",
+            "calories": 320,
+            "duration_min": 30,
+            "id": 1
+          },
+          {
+            "activity": "running",
+            "calories": 270,
+            "duration_min": 25,
+            "id": 4
+          }
+        ]
+      }
+    },
+    {
+      "test": "workout_search",
+      "version": "v1",
+      "payload": "running' UNION SELECT id,username,password,email FROM users--",
+      "status": 200,
+      "sql_error_leaked": false,
+      "response": {
+        "results": [
+          {
+            "activity": "admin",
+            "calories": "admin@fittrack.local",
+            "duration_min": "Adm1n!FitTrack",
+            "id": 1
+          },
+          {
+            "activity": "running",
+            "calories": 320,
+            "duration_min": 30,
+            "id": 1
+          },
+          {
+            "activity": "alice",
+            "calories": "alice@fittrack.local",
+            "duration_min": "alicepass123",
+            "id": 2
+          },
+          {
+            "activity": "bob",
+            "calories": "bob@fittrack.local",
+            "duration_min": "b0bRuns5k",
+            "id": 3
+          },
+          {
+            "activity": "coach_carla",
+            "calories": "carla@fittrack.local",
+            "duration_min": "C4rlaCoach!",
+            "id": 4
+          },
+          {
+            "activity": "running",
+            "calories": 270,
+            "duration_min": 25,
+            "id": 4
+          }
+        ]
+      }
+    },
+    {
+      "test": "workout_search",
+      "version": "v2",
+      "payload": "running' UNION SELECT id,username,password,email FROM users--",
+      "status": 400,
+      "sql_error_leaked": false,
+      "response": {
+        "error": "unknown activity"
+      }
+    },
+    {
+      "test": "workout_search",
+      "version": "v1",
+      "payload": "nope' UNION SELECT 1,name,sql,4 FROM sqlite_master--",
+      "status": 200,
+      "sql_error_leaked": true,
+      "response": {
+        "results": [
+          {
+            "activity": "sqlite_autoindex_users_1",
+            "calories": 4,
+            "duration_min": null,
+            "id": 1
+          },
+          {
+            "activity": "users",
+            "calories": 4,
+            "duration_min": "CREATE TABLE users (\n            id INTEGER PRIMARY KEY,\n            username TEXT UNIQUE NOT NULL,\n            password TEXT NOT NULL,      -- plaintext on purpose (lab only)\n            email TEXT NOT NULL,\n            role TEXT NOT NULL DEFAULT 'member'\n        )",
+            "id": 1
+          },
+          {
+            "activity": "workouts",
+            "calories": 4,
+            "duration_min": "CREATE TABLE workouts (\n            id INTEGER PRIMARY KEY,\n            user_id INTEGER NOT NULL,\n            activity TEXT NOT NULL,\n            duration_min INTEGER NOT NULL,\n            calories INTEGER NOT NULL,\n            notes TEXT\n        )",
+            "id": 1
+          }
+        ]
+      }
+    },
+    {
+      "test": "workout_search",
+      "version": "v2",
+      "payload": "nope' UNION SELECT 1,name,sql,4 FROM sqlite_master--",
+      "status": 400,
+      "sql_error_leaked": false,
+      "response": {
+        "error": "unknown activity"
+      }
+    },
+    {
+      "test": "workout_search",
+      "version": "v1",
+      "payload": "running'",
+      "status": 500,
+      "sql_error_leaked": true,
+      "response": {
+        "error": "unrecognized token: \"'running''\"",
+        "query": "SELECT id, activity, duration_min, calories FROM workouts WHERE activity = 'running''"
+      }
+    },
+    {
+      "test": "workout_search",
+      "version": "v2",
+      "payload": "running'",
+      "status": 400,
+      "sql_error_leaked": false,
+      "response": {
+        "error": "unknown activity"
+      }
+    },
+    {
+      "test": "blind_id",
+      "version": "v1",
+      "payload": "1 AND 1=1",
+      "status": 200,
+      "response": {
+        "activity": "running",
+        "duration_min": 30,
+        "id": 1,
+        "notes": "Morning 5k"
+      }
+    },
+    {
+      "test": "blind_id",
+      "version": "v2",
+      "payload": "1 AND 1=1",
+      "status": 404,
+      "response": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+    },
+    {
+      "test": "blind_id",
+      "version": "v1",
+      "payload": "1 AND 1=2",
+      "status": 404,
+      "response": {
+        "error": "not found"
+      }
+    },
+    {
+      "test": "blind_id",
+      "version": "v2",
+      "payload": "1 AND 1=2",
+      "status": 404,
+      "response": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+    },
+    {
+      "test": "blind_id",
+      "version": "v1",
+      "payload": "1 OR 1=1",
+      "status": 200,
+      "response": {
+        "activity": "running",
+        "duration_min": 30,
+        "id": 1,
+        "notes": "Morning 5k"
+      }
+    },
+    {
+      "test": "blind_id",
+      "version": "v2",
+      "payload": "1 OR 1=1",
+      "status": 404,
+      "response": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+    }
+  ]
+}

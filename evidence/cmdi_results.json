@@ -1,0 +1,210 @@
+{
+  "generated": "2026-12-19T21:14:56.768360+00:00",
+  "results": [
+    {
+      "test": "ping",
+      "version": "v1",
+      "payload": "127.0.0.1",
+      "status": 200,
+      "command_executed": true,
+      "response": {
+        "command": "ping -c 1 -W 1 127.0.0.1",
+        "rc": 127,
+        "stderr": "/bin/sh: 1: ping: not found\n",
+        "stdout": ""
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v2",
+      "payload": "127.0.0.1",
+      "status": 200,
+      "command_executed": false,
+      "response": {
+        "host": "127.0.0.1",
+        "reachable": null
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v1",
+      "payload": "127.0.0.1; id",
+      "status": 200,
+      "command_executed": true,
+      "response": {
+        "command": "ping -c 1 -W 1 127.0.0.1; id",
+        "rc": 0,
+        "stderr": "/bin/sh: 1: ping: not found\n",
+        "stdout": "uid=0(root) gid=0(root) groups=0(root)\n"
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v2",
+      "payload": "127.0.0.1; id",
+      "status": 400,
+      "command_executed": false,
+      "response": {
+        "error": "host must be an IP address"
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v1",
+      "payload": "127.0.0.1 && whoami",
+      "status": 200,
+      "command_executed": true,
+      "response": {
+        "command": "ping -c 1 -W 1 127.0.0.1 && whoami",
+        "rc": 127,
+        "stderr": "/bin/sh: 1: ping: not found\n",
+        "stdout": ""
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v2",
+      "payload": "127.0.0.1 && whoami",
+      "status": 400,
+      "command_executed": false,
+      "response": {
+        "error": "host must be an IP address"
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v1",
+      "payload": "127.0.0.1 | uname -a",
+      "status": 200,
+      "command_executed": true,
+      "response": {
+        "command": "ping -c 1 -W 1 127.0.0.1 | uname -a",
+        "rc": 0,
+        "stderr": "/bin/sh: 1: ping: not found\n",
+        "stdout": "Linux vm 6.18.44-fc-v3140 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux\n"
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v2",
+      "payload": "127.0.0.1 | uname -a",
+      "status": 400,
+      "command_executed": false,
+      "response": {
+        "error": "host must be an IP address"
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v1",
+      "payload": "$(id)",
+      "status": 200,
+      "command_executed": true,
+      "response": {
+        "command": "ping -c 1 -W 1 $(id)",
+        "rc": 127,
+        "stderr": "/bin/sh: 1: ping: not found\n",
+        "stdout": ""
+      }
+    },
+    {
+      "test": "ping",
+      "version": "v2",
+      "payload": "$(id)",
+      "status": 400,
+      "command_executed": false,
+      "response": {
+        "error": "host must be an IP address"
+      }
+    },
+    {
+      "test": "ping_timing",
+      "elapsed_s": 3.006,
+      "time_based_confirmed": true
+    },
+    {
+      "test": "export",
+      "version": "v1",
+      "payload": "export.csv",
+      "status": 200,
+      "command_executed": false,
+      "response": {
+        "stderr": "",
+        "stdout": "exported export.csv\n"
+      }
+    },
+    {
+      "test": "export",
+      "version": "v2",
+      "payload": "export.csv",
+      "status": 200,
+      "command_executed": false,
+      "response": {
+        "message": "exported export.csv"
+      }
+    },
+    {
+      "test": "export",
+      "version": "v1",
+      "payload": "x.csv; id #",
+      "status": 200,
+      "command_executed": true,
+      "response": {
+        "stderr": "",
+        "stdout": "uid=0(root) gid=0(root) groups=0(root)\n"
+      }
+    },
+    {
+      "test": "export",
+      "version": "v2",
+      "payload": "x.csv; id #",
+      "status": 400,
+      "command_executed": false,
+      "response": {
+        "error": "invalid filename"
+      }
+    },
+    {
+      "test": "export",
+      "version": "v1",
+      "payload": "x.csv && ls /tmp #",
+      "status": 200,
+      "command_executed": false,
+      "response": {
+        "stderr": "",
+        "stdout": "cc-socks\nclaude-0\nclaude-append-system-prompt.txt\nclaude-code-3709506931.diag.log\nclaude-code-3709506931.diag.log.disk-watchdog.pid\nclaude-code.log\nclaude-command\nclaude-preload.out\ncode-sign\ncodesign-mcp-config.json\nenv-manager.log\nenvironment-manager-3350096838.diag.log\nenvironment-manager-cse_01FBwwoooPdfVNjnW6jgQ3gg.lock\nenvironment-manager.out\nexport.csv\nmcp-config-cse_01FBwwoooPdfVNjnW6jgQ3gg.json\nx.csv\n"
+      }
+    },
+    {
+      "test": "export",
+      "version": "v2",
+      "payload": "x.csv && ls /tmp #",
+      "status": 400,
+      "command_executed": false,
+      "response": {
+        "error": "invalid filename"
+      }
+    },
+    {
+      "test": "export",
+      "version": "v1",
+      "payload": "$(whoami).csv",
+      "status": 200,
+      "command_executed": false,
+      "response": {
+        "stderr": "",
+        "stdout": "exported root.csv\n"
+      }
+    },
+    {
+      "test": "export",
+      "version": "v2",
+      "payload": "$(whoami).csv",
+      "status": 400,
+      "command_executed": false,
+      "response": {
+        "error": "invalid filename"
+      }
+    }
+  ]
+}

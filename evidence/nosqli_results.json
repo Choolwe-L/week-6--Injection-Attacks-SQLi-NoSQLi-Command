@@ -1,0 +1,292 @@
+{
+  "generated": "2026-12-19T21:14:53.697530+00:00",
+  "results": [
+    {
+      "test": "profile_login",
+      "version": "v1",
+      "payload": {
+        "username": "admin",
+        "pin": {
+          "$ne": ""
+        }
+      },
+      "status": 200,
+      "unlocked": true,
+      "response": {
+        "message": "profile unlocked",
+        "profile": {
+          "api_key": "FT-ADMIN-7f3c9e",
+          "pin": "9931",
+          "plan": "enterprise",
+          "username": "admin",
+          "weight_kg": 82
+        }
+      }
+    },
+    {
+      "test": "profile_login",
+      "version": "v2",
+      "payload": {
+        "username": "admin",
+        "pin": {
+          "$ne": ""
+        }
+      },
+      "status": 400,
+      "unlocked": false,
+      "response": {
+        "error": "invalid input"
+      }
+    },
+    {
+      "test": "profile_login",
+      "version": "v1",
+      "payload": {
+        "username": {
+          "$ne": ""
+        },
+        "pin": {
+          "$ne": ""
+        }
+      },
+      "status": 200,
+      "unlocked": true,
+      "response": {
+        "message": "profile unlocked",
+        "profile": {
+          "api_key": "FT-ADMIN-7f3c9e",
+          "pin": "9931",
+          "plan": "enterprise",
+          "username": "admin",
+          "weight_kg": 82
+        }
+      }
+    },
+    {
+      "test": "profile_login",
+      "version": "v2",
+      "payload": {
+        "username": {
+          "$ne": ""
+        },
+        "pin": {
+          "$ne": ""
+        }
+      },
+      "status": 400,
+      "unlocked": false,
+      "response": {
+        "error": "invalid input"
+      }
+    },
+    {
+      "test": "profile_login",
+      "version": "v1",
+      "payload": {
+        "username": "admin",
+        "pin": {
+          "$gt": ""
+        }
+      },
+      "status": 200,
+      "unlocked": true,
+      "response": {
+        "message": "profile unlocked",
+        "profile": {
+          "api_key": "FT-ADMIN-7f3c9e",
+          "pin": "9931",
+          "plan": "enterprise",
+          "username": "admin",
+          "weight_kg": 82
+        }
+      }
+    },
+    {
+      "test": "profile_login",
+      "version": "v2",
+      "payload": {
+        "username": "admin",
+        "pin": {
+          "$gt": ""
+        }
+      },
+      "status": 400,
+      "unlocked": false,
+      "response": {
+        "error": "invalid input"
+      }
+    },
+    {
+      "test": "profile_search",
+      "version": "v1",
+      "payload": {
+        "filter": {
+          "username": {
+            "$ne": ""
+          }
+        }
+      },
+      "status": 200,
+      "doc_count": 4,
+      "api_key_leaked": true,
+      "response": {
+        "results": [
+          {
+            "api_key": "FT-ADMIN-7f3c9e",
+            "pin": "9931",
+            "plan": "enterprise",
+            "username": "admin",
+            "weight_kg": 82
+          },
+          {
+            "api_key": "FT-ALICE-11aa02",
+            "pin": "1234",
+            "plan": "premium",
+            "username": "alice",
+            "weight_kg": 61
+          },
+          {
+            "api_key": "FT-BOB-55be90",
+            "pin": "4321",
+            "plan": "free",
+            "username": "bob",
+            "weight_kg": 77
+          },
+          {
+            "api_key": "FT-CARLA-c0ac4e",
+            "pin": "8080",
+            "plan": "coach",
+            "username": "coach_carla",
+            "weight_kg": 68
+          }
+        ]
+      }
+    },
+    {
+      "test": "profile_search",
+      "version": "v2",
+      "payload": {
+        "plan": "premium"
+      },
+      "status": 200,
+      "doc_count": 1,
+      "api_key_leaked": false,
+      "response": {
+        "results": [
+          {
+            "plan": "premium",
+            "username": "alice"
+          }
+        ]
+      }
+    },
+    {
+      "test": "profile_search",
+      "version": "v1",
+      "payload": {
+        "filter": {
+          "weight_kg": {
+            "$gt": 0
+          }
+        }
+      },
+      "status": 200,
+      "doc_count": 4,
+      "api_key_leaked": true,
+      "response": {
+        "results": [
+          {
+            "api_key": "FT-ADMIN-7f3c9e",
+            "pin": "9931",
+            "plan": "enterprise",
+            "username": "admin",
+            "weight_kg": 82
+          },
+          {
+            "api_key": "FT-ALICE-11aa02",
+            "pin": "1234",
+            "plan": "premium",
+            "username": "alice",
+            "weight_kg": 61
+          },
+          {
+            "api_key": "FT-BOB-55be90",
+            "pin": "4321",
+            "plan": "free",
+            "username": "bob",
+            "weight_kg": 77
+          },
+          {
+            "api_key": "FT-CARLA-c0ac4e",
+            "pin": "8080",
+            "plan": "coach",
+            "username": "coach_carla",
+            "weight_kg": 68
+          }
+        ]
+      }
+    },
+    {
+      "test": "profile_search",
+      "version": "v2",
+      "payload": {
+        "plan": "premium"
+      },
+      "status": 200,
+      "doc_count": 1,
+      "api_key_leaked": false,
+      "response": {
+        "results": [
+          {
+            "plan": "premium",
+            "username": "alice"
+          }
+        ]
+      }
+    },
+    {
+      "test": "blind_regex",
+      "prefix": "9",
+      "payload": {
+        "username": "admin",
+        "pin": {
+          "$regex": "^9"
+        }
+      }
+    },
+    {
+      "test": "blind_regex",
+      "prefix": "99",
+      "payload": {
+        "username": "admin",
+        "pin": {
+          "$regex": "^99"
+        }
+      }
+    },
+    {
+      "test": "blind_regex",
+      "prefix": "993",
+      "payload": {
+        "username": "admin",
+        "pin": {
+          "$regex": "^993"
+        }
+      }
+    },
+    {
+      "test": "blind_regex",
+      "prefix": "9931",
+      "payload": {
+        "username": "admin",
+        "pin": {
+          "$regex": "^9931"
+        }
+      }
+    },
+    {
+      "test": "blind_regex_final",
+      "recovered_pin": "9931"
+    }
+  ]
+}

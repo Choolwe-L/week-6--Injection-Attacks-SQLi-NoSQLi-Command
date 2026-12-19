@@ -1,0 +1,11 @@
+[
+  {"username": "admin", "pin": {"$ne": ""}},
+  {"username": "admin", "pin": {"$ne": null}},
+  {"username": {"$ne": ""}, "pin": {"$ne": ""}},
+  {"username": "admin", "pin": {"$gt": ""}},
+  {"username": {"$regex": "^a"}, "pin": {"$ne": "x"}},
+  {"username": {"$in": ["admin", "root", "administrator"]}, "pin": {"$ne": ""}},
+  {"username": "admin", "pin": {"$regex": "^9"}},
+  {"username": "admin", "pin": {"$regex": "^99"}},
+  {"username": "admin", "pin": {"$nin": []}}
+]
