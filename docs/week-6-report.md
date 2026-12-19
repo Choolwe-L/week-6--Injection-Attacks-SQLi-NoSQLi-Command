@@ -64,7 +64,7 @@ Testing followed the OWASP Web Security Testing Guide injection methodology:
 
 The same workflow maps directly onto **Burp Suite Repeater** (single
 payload, observe response) and **Burp Suite Intruder** (payload lists in
-`payloads/`, Sniper/Cluster-bomb attack types). The Python scripts in
+`scripts/payloads/`, Sniper/Cluster-bomb attack types). The Python scripts in
 `scripts/` automate the same requests so the assessment is repeatable.
 
 ---

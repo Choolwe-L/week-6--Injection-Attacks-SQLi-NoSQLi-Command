@@ -1,93 +1,127 @@
-# Week 6 — Injection Attacks (SQLi, NoSQLi, Command Injection)
+# Fitness API Security Assessment & Hardening Framework
 
-**Fitness API Security Assessment & Hardening Framework** · Week 6 of 12 · Intermediate
+**Internship project · JPR Solutions · Cybersecurity · Fitness & Wellness**
 
-An authorised, self-contained lab that explores the three major injection
-classes from the OWASP API Security Top 10 against a deliberately vulnerable
-**FitTrack** Flask API, then hardens every flaw and proves the fix.
+A 12-week project that takes a Flask-based Fitness API through a full API
+security lifecycle: reconnaissance, manual and automated penetration testing,
+reporting, and hardening with secure cloud deployment.
 
-> ⚠️ **Lab use only.** The `app/` API is *intentionally vulnerable* and binds
-> to `127.0.0.1` only. Never deploy it or expose it to a network. The test
-> scripts refuse to run against anything other than localhost.
+> **This repository currently covers Week 6 of 12.**
 
 ---
 
-## What's here
+## Week 6 — Injection Attacks (SQLi, NoSQLi, Command Injection) · *Intermediate*
+
+### The problem
+Explore injection attack techniques that could lead to data breaches or system
+compromise — particularly relevant for user-generated content — then harden the
+API against them.
+
+### What was done this week
+- Mapped the API's input-handling endpoints and **identified injection points**
+  (SQL, NoSQL, and OS command sinks).
+- Crafted and tested payloads with **Burp Suite Repeater and Intruder**, and with
+  reproducible **Python scripts**.
+- Exploited **SQL injection** (auth bypass, UNION data/schema extraction,
+  error-based, boolean-blind).
+- Exploited **NoSQL injection** (operator auth bypass, mass document dump, blind
+  `$regex` secret recovery).
+- Exploited **OS command injection** (metacharacter RCE as root, time-based blind,
+  filename sink).
+- **Hardened** every flaw and re-tested with the same payloads to prove the fix.
+
+### Deliverables (Week 6)
+| Deliverable | Where |
+|-------------|-------|
+| Identify vulnerable endpoints | [`docs/01-identifying-injection-points.md`](docs/01-identifying-injection-points.md) |
+| Payloads used + observed responses | [`docs/02-sqli-testing.md`](docs/02-sqli-testing.md), [`docs/03-nosqli-testing.md`](docs/03-nosqli-testing.md), [`docs/04-command-injection-testing.md`](docs/04-command-injection-testing.md), [`scripts/payloads/`](scripts/payloads), [`evidence/`](evidence) |
+| Documented findings of successful injections | [`docs/week-6-report.md`](docs/week-6-report.md) |
+| Custom Python security scripts | [`scripts/`](scripts) |
+| Hardened, securely configured Flask API | [`app/fitness_api.py`](app/fitness_api.py) (`/api/v2/*`) |
+
+---
+
+## Repository layout
 
 ```
-app/
-  app.py              Flask API: /api/v1/* (vulnerable) + /api/v2/* (hardened)
-  db.py               SQLite setup + tiny in-memory MongoDB-style store
-scripts/
-  common.py           shared helpers (localhost-only guard, evidence saver)
-  test_sqli.py        SQL injection suite
-  test_nosqli.py      NoSQL injection suite
-  test_cmdi.py        OS command injection suite
-  run_all.py          runs all three suites
-payloads/
-  sqli.txt            SQLi payload list (for Burp Intruder)
-  nosqli.json         NoSQL operator payloads
-  cmdi.txt            command-injection payloads
-docs/
-  findings_report.md  full penetration-test report (findings + remediation)
-  burp_suite_guide.md how to reproduce each finding in Burp Repeater/Intruder
-evidence/             JSON evidence written by the scripts (committed as proof)
-requirements.txt
+.
+├── app/
+│   ├── fitness_api.py        # Local target: /api/v1/* (vulnerable) + /api/v2/* (hardened)
+│   ├── db.py                 # SQLite setup + tiny in-memory MongoDB-style store
+│   └── requirements.txt
+├── docs/
+│   ├── 01-identifying-injection-points.md
+│   ├── 02-sqli-testing.md
+│   ├── 03-nosqli-testing.md
+│   ├── 04-command-injection-testing.md
+│   └── week-6-report.md      # full penetration-test report (findings + remediation)
+├── scripts/
+│   ├── common.py             # shared helpers (localhost-only guard, evidence saver)
+│   ├── test_sqli.py
+│   ├── test_nosqli.py
+│   ├── test_cmdi.py
+│   ├── run_all.py            # runs all three suites
+│   ├── payloads/             # payload lists (also for Burp Intruder)
+│   └── README.md
+├── evidence/
+│   ├── injection_http_capture.txt
+│   ├── injection_run_output.txt
+│   ├── sqli_results.json / nosqli_results.json / cmdi_results.json
+│   └── README.md
+└── README.md
 ```
 
-## Setup
+## Quick start
 
+> ⚠️ **Scope & authorisation.** The target API here is built for this project,
+> is *intentionally vulnerable*, and binds to `127.0.0.1` only. Never deploy it
+> or expose it to a network. Only use the injection techniques in this repo
+> against systems you own or have **written permission** to test. The scripts
+> refuse any non-loopback target.
+
+### 1. Run the target API
 ```bash
+cd app
 pip install -r requirements.txt
+python fitness_api.py          # serves http://127.0.0.1:5000
 ```
 
-## Run
-
-Terminal 1 — start the target:
-
+### 2. Run the full assessment
 ```bash
-python app/app.py
+python scripts/run_all.py      # from the repo root, in a second terminal
 ```
+Or one class at a time: `python scripts/test_sqli.py`, `test_nosqli.py`,
+`test_cmdi.py`. Each prints a `VULN`/`BLOCKED` verdict per payload and writes
+evidence to `evidence/`.
 
-Terminal 2 — run the full assessment:
-
+### 3. Reproduce a single finding in Burp
+See the per-class notes in [`docs/`](docs) — each has a **Repeater** and
+**Intruder** section. Example (SQLi auth bypass):
 ```bash
-python scripts/run_all.py
+curl -X POST http://127.0.0.1:5000/api/v1/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"admin'\''--","password":"x"}'
 ```
 
-Or run one class at a time: `python scripts/test_sqli.py`,
-`test_nosqli.py`, `test_cmdi.py`. Each prints a `VULN` / `BLOCKED` verdict
-per payload and writes raw evidence to `evidence/*.json`.
+## Practice target — test data
+Fake accounts seeded into the API (plaintext/weak secrets *on purpose*, so there
+are obvious findings to report):
 
-## The vulnerabilities (v1) and their fixes (v2)
+| Username | Password | PIN | Role / plan |
+|----------|----------|-----|-------------|
+| `admin` | `Adm1n!FitTrack` | `9931` | admin / enterprise |
+| `alice` | `alicepass123` | `1234` | member / premium |
+| `bob` | `b0bRuns5k` | `4321` | member / free |
+| `coach_carla` | `C4rlaCoach!` | `8080` | coach |
 
-| Class | Vulnerable endpoint | Flaw | Hardened endpoint | Fix |
-|-------|--------------------|------|-------------------|-----|
-| SQLi | `POST /api/v1/login` | string-built query → auth bypass (`admin'--`) | `POST /api/v2/login` | parameterised query + input validation |
-| SQLi | `GET /api/v1/workouts/search` | UNION / error-based extraction | `GET /api/v2/workouts/search` | allow-listed activity + bound params |
-| SQLi | `GET /api/v1/workouts/<id>` | boolean-blind numeric injection | `GET /api/v2/workouts/<int:id>` | typed route + bound params |
-| NoSQLi | `POST /api/v1/profile/login` | `{"$ne":""}` operator injection | `POST /api/v2/profile/login` | reject non-string types, `$eq` only |
-| NoSQLi | `POST /api/v1/profile/search` | mass document dump | `POST /api/v2/profile/search` | validated allow-listed filter |
-| CMDi | `POST /api/v1/devices/ping` | `shell=True` → RCE as root | `POST /api/v2/devices/ping` | `shell=False` arg list + IP validation |
-| CMDi | `POST /api/v1/export` | filename interpolated into shell | `POST /api/v2/export` | pure-Python I/O + filename regex |
+## Findings captured this week
+See [`docs/week-6-report.md`](docs/week-6-report.md). Summary: all v1 endpoints
+were exploitable — authentication bypass, full credential and schema dump,
+API-key disclosure, blind PIN recovery, and remote code execution as root — all
+mapped to the **OWASP API Security Top 10** and the OWASP injection cheat sheets.
+Every flaw was fixed in the hardened `/api/v2/*` build, which blocked the
+identical payloads.
 
-## Results summary
+---
 
-All v1 endpoints were exploited (authentication bypass, full credential &
-schema dump, API-key disclosure, blind PIN recovery, remote code execution
-as root). All v2 endpoints blocked the identical payloads. Full write-up with
-payloads and observed responses: [`docs/findings_report.md`](docs/findings_report.md).
-
-## Deliverables (per the brief)
-
-- ✅ Documented findings of successful injection attacks → `docs/findings_report.md`
-- ✅ Payloads used + observed responses → `docs/findings_report.md`, `payloads/`, `evidence/`
-- ✅ Custom Python security scripts → `scripts/`
-- ✅ Hardened, securely configured Flask API → `app/app.py` (`/api/v2/*`)
-- ✅ Burp Suite Repeater/Intruder workflow → `docs/burp_suite_guide.md`
-
-## References
-
-- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
-- OWASP API Security Top 10 — API3:2019 Excessive Data Exposure
-- OWASP Testing Guide — Injection testing
+*Educational security testing performed against a self-owned local target.*

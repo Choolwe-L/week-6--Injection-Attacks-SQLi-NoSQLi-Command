@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T21:14:56.768360+00:00",
+  "generated": "2026-12-19T21:24:22.059106+00:00",
   "results": [
     {
       "test": "ping",
@@ -172,7 +172,7 @@
       "command_executed": false,
       "response": {
         "stderr": "",
-        "stdout": "cc-socks\nclaude-0\nclaude-append-system-prompt.txt\nclaude-code-3709506931.diag.log\nclaude-code-3709506931.diag.log.disk-watchdog.pid\nclaude-code.log\nclaude-command\nclaude-preload.out\ncode-sign\ncodesign-mcp-config.json\nenv-manager.log\nenvironment-manager-3350096838.diag.log\nenvironment-manager-cse_01FBwwoooPdfVNjnW6jgQ3gg.lock\nenvironment-manager.out\nexport.csv\nmcp-config-cse_01FBwwoooPdfVNjnW6jgQ3gg.json\nx.csv\n"
+        "stdout": "cc-socks\nclaude-0\nclaude-append-system-prompt.txt\nclaude-code-3709506931.diag.log\nclaude-code-3709506931.diag.log.disk-watchdog.pid\nclaude-code.log\nclaude-command\nclaude-preload.out\ncode-sign\ncodesign-mcp-config.json\nenv-manager.log\nenvironment-manager-3350096838.diag.log\nenvironment-manager-cse_01FBwwoooPdfVNjnW6jgQ3gg.lock\nenvironment-manager.out\nexport.csv\nmcp-config-cse_01FBwwoooPdfVNjnW6jgQ3gg.json\nroot.csv\nx.csv\n"
       }
     },
     {

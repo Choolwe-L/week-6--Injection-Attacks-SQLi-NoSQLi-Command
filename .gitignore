@@ -1,6 +1,25 @@
+# Python
 __pycache__/
-*.pyc
-app/fittrack.db
+*.py[cod]
+*.egg-info/
 .venv/
 venv/
+env/
+
+# Local lab database (regenerated on startup)
+app/fittrack.db
+
+# Burp
+*.burp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local certs / keys (never commit)
+*.der
+*.pem
+burp-ca.crt
 *.log

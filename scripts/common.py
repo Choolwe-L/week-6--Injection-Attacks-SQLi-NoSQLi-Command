@@ -12,8 +12,9 @@ from urllib.parse import urlparse
 
 import requests
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAYLOAD_DIR = os.path.join(ROOT, "payloads")
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(SCRIPTS_DIR)
+PAYLOAD_DIR = os.path.join(SCRIPTS_DIR, "payloads")
 EVIDENCE_DIR = os.path.join(ROOT, "evidence")
 ALLOWED_HOSTS = {"127.0.0.1", "localhost"}
 
